@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beauty Boost - Checkout</title>
+    <link rel="stylesheet" href="/css/style.css?v=20260923">
+</head>
+<body class="catalog-page checkout-body" data-context-path="" data-cloudinary-base="https://res.cloudinary.com/dxxi1h8i8/image/upload/v1756847815/">
+
+<!-- HEADER SUPERIOR -->
+<header class="custom-header no-print">
+    <div class="header-top-row">
+        <div class="header-logo-circle">
+            <img src="https://res.cloudinary.com/rzxmfg9i/image/upload/v1789523154/logo.png" alt="Logo Beauty Boost">
+        </div>
+        <div class="app-name-oval">
+            <h1>BEAUTY BOOST</h1>
+        </div>
+        <div class="header-right-space"></div>
+    </div>
+</header>
+
+<!-- NAVBAR HORIZONTAL -->
+<nav class="horizontal-navbar no-print">
+    <div class="navbar-categories">
+        <a href="/Usuario/Producto.html" class="navbar-link">Todo</a>
+        <a href="/Usuario/Producto.html?categoria=maquillaje" class="navbar-link">Maquillaje</a>
+        <a href="/Usuario/Producto.html?categoria=cuidado-facial" class="navbar-link">Cuidado Facial</a>
+        <a href="/Usuario/Producto.html?categoria=brochas" class="navbar-link">Brochas</a>
+        <a href="/Usuario/Producto.html?categoria=novedades" class="navbar-link">Novedades</a>
+        <a href="/Usuario/Producto.html?categoria=mas-vendidos" class="navbar-link">Más Vendidos</a>
+    </div>
+    <div class="navbar-right">
+        <a href="/Usuario/Perfil.html" class="navbar-icon-btn" title="Mi Cuenta">👤</a>
+        <a href="/Usuario/Carrito.html" class="navbar-icon-btn" title="Carrito">🛒</a>
+    </div>
+</nav>
+
+<!-- BARRA DE PASOS -->
+<div class="no-print checkout-steps-bar">
+    <div class="step-pill active" id="pillStep1">
+        <span class="step-number" id="numStep1">1</span>
+        <span>PASO 01<br><small class="checkout-step-sub">Entrega y Envío</small></span>
+    </div>
+    <div class="checkout-step-divider"></div>
+    <div class="step-pill" id="pillStep2">
+        <span class="step-number" id="numStep2">2</span>
+        <span>PASO 02<br><small class="checkout-step-sub">Método de Pago</small></span>
+    </div>
+    <div class="checkout-step-divider"></div>
+    <div class="step-pill" id="pillStep3">
+        <span class="step-number" id="numStep3">3</span>
+        <span>PASO 03<br><small class="checkout-step-sub">Confirmación</small></span>
+    </div>
+</div>
+
+<!-- MENSAJE DE CARRITO GENERADO POR EL SERVIDOR -->
+<div id="checkoutServerAlert" class="checkout-server-alert no-print" role="alert" style="display: none;">
+    <div class="checkout-server-alert-icon">🛍</div>
+    <div>
+        <strong id="mensajeCarritoServidor"></strong>
+        <span id="detalleCarritoServidor"></span>
+    </div>
+    <a id="checkoutServerAlertLink" href="/Usuario/Producto.html" class="checkout-server-alert-btn">Explorar productos →</a>
+</div>
+
+<!-- CONTENEDOR PRINCIPAL CHECKOUT -->
+<main id="checkoutMainContainer" class="checkout-main-container">
+
+    <div class="checkout-grid-layout" id="checkoutMainLayout">
+
+        <!-- COLUMNA IZQUIERDA -->
+        <div id="leftStepContent">
+
+            <!-- PASO 1: DATOS DE ENTREGA Y ENVÍO -->
+            <div id="viewStep1">
+                <span class="checkout-process-tag">● PROCESO DE COMPRA</span>
+                <h2 class="checkout-section-title">1. Datos de Entrega y Envío</h2>
+                <p class="checkout-section-desc">Selecciona tu dirección de residencia y escoge el método de despacho ideal para tus cosméticos.</p>
+
+                <!-- DIRECCIONES REALES DEL USUARIO -->
+                <div class="checkout-card-box">
+                    <div class="checkout-card-header">
+                        <strong class="checkout-card-title">📍 Dirección de envío</strong>
+                        <span id="checkoutBadgeRegistrada" class="checkout-badge-primary" style="display: none;">REGISTRADA EN TU CUENTA</span>
+                    </div>
+
+                    <div id="checkoutDireccionContainer"></div>
+                </div>
+
+                <!-- TIPO DE ENVÍO -->
+                <h3 class="checkout-subsection-title">Tipo de Envío <small class="checkout-subtitle-note">Empaquetado biodegradable incluido</small></h3>
+
+                <div class="shipping-option selected" id="optEstandar">
+                    <div class="checkout-flex-center">
+                        <input type="radio" name="tipoEnvioRadio" id="radioEstandar" checked class="checkout-radio">
+                        <div>
+                            <strong class="checkout-option-title">Envío Estándar Nacional</strong> <span class="checkout-tag-gray">2-4 días hábiles</span>
+                            <p class="checkout-option-desc">Coordinado con Servientrega & Coordinadora logística certificada. Despacho garantizado.</p>
+                        </div>
+                    </div>
+                    <div class="checkout-text-right">
+                        <strong class="checkout-price-green">GRATIS</strong>
+                        <div class="checkout-price-strike">$14.500</div>
+                    </div>
+                </div>
+
+                <div class="shipping-option" id="optExpress">
+                    <div class="checkout-flex-center">
+                        <input type="radio" name="tipoEnvioRadio" id="radioExpress" class="checkout-radio">
+                        <div>
+                            <strong class="checkout-option-title">Envío Express Mismo Día (Bogotá)</strong> <span class="checkout-tag-red">Hoy Mismo</span>
+                            <p class="checkout-option-desc">Pedidos realizados antes de las 2:00 p.m. entregados hoy mismo en moto ecológica.</p>
+                        </div>
+                    </div>
+                    <div class="checkout-text-right">
+                        <strong class="checkout-option-title">$12.000</strong>
+                        <div class="checkout-price-muted">Urbano</div>
+                    </div>
+                </div>
+
+                <!-- INSTRUCCIONES REPARTIDOR -->
+                <div class="checkout-instructions-box">
+                    <label class="checkout-label">Instrucciones para el Repartidor <small class="checkout-subtitle-note">(Opcional)</small></label>
+                    <textarea id="instruccionesRepartidor" placeholder="Ej: Dejar en portería o timbre 402, llamar antes de llegar..." class="checkout-textarea"></textarea>
+                </div>
+
+                <div id="mensajeStep1" class="checkout-payment-selection-message" aria-live="polite"></div>
+                <div class="checkout-flex-between">
+                    <a id="volverCarritoLink" href="/Usuario/Carrito.html" class="checkout-back-link">← Volver al carrito</a>
+                    <button type="button" id="btnContinuarPaso2" class="btn-primary-brown" disabled>Continuar al Pago →</button>
+                </div>
+            </div>
+
+            <!-- PASO 2: MÉTODO DE PAGO -->
+            <div id="viewStep2" class="checkout-hidden-view">
+
+                <span class="checkout-process-tag">● PASO SEGURO</span>
+                <h2 class="checkout-section-title">2. Método de Pago</h2>
+
+                <!-- PESTAÑAS DE PAGO -->
+                <div class="checkout-payment-tabs">
+                    <div class="payment-tab" id="tabWompi">
+                        💳 Pagar en línea con Wompi<br><small class="checkout-tab-sub">Tarjeta, PSE, Nequi y más</small>
+                    </div>
+                    <div class="payment-tab" id="tabContraentrega">
+                        📦 Contra Entrega<br><small class="checkout-tab-sub">Selecciona para pagar al recibir</small>
+                    </div>
+                </div>
+
+                <!-- CONTRA ENTREGA -->
+                <div class="checkout-card-form checkout-cod-box" id="formContraentrega" style="display:none;">
+                    <div class="checkout-cod-icon">📦</div>
+                    <div>
+                        <h3 class="checkout-option-title">Pago efectivo contra entrega</h3>
+                        <p class="checkout-option-desc">No pagas ahora. Pagarás el total al recibir tu pedido.</p>
+                    </div>
+                    <div class="checkout-cod-note">✓ Sin tarjeta · ✓ Sin Wompi · ✓ Sin cargos en línea</div>
+                    <div class="receiver-data-card">
+                        <div class="receiver-data-heading"><span>👤</span><div><strong>Datos de quien recibe</strong><small>Todos los datos son obligatorios para confirmar el pedido.</small></div></div>
+                        <div class="checkout-form-grid receiver-grid">
+                            <div><label class="checkout-form-label" for="contraNombrePedido">Nombre completo *</label><input type="text" id="contraNombrePedido" name="contraNombrePedido" class="checkout-input" placeholder="Nombre y apellidos" autocomplete="name"></div>
+                            <div><label class="checkout-form-label" for="contraDocumento">Cédula / ID *</label><input type="text" id="contraDocumento" name="contraDocumento" class="checkout-input" placeholder="Número de documento" inputmode="numeric"></div>
+                            <div><label class="checkout-form-label" for="contraTelefono">Teléfono de contacto *</label><input type="tel" id="contraTelefono" name="contraTelefono" class="checkout-input" placeholder="300 000 0000" autocomplete="tel"></div>
+                            <div class="receiver-notes-field"><label class="checkout-form-label" for="contraNotas">Notas adicionales de entrega</label><textarea id="contraNotas" name="contraNotas" class="checkout-textarea" rows="3" placeholder="Ej. Portería, apartamento, horario o indicaciones para el repartidor"></textarea></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WOMPI -->
+                <div class="checkout-card-form" id="formWompi" style="display:none;">
+                    <h3 class="checkout-option-title">Pago seguro con Wompi</h3>
+                    <p class="checkout-option-desc">Te llevaremos a la página segura de Wompi para pagar con tarjeta, PSE, Nequi u otros medios. Al terminar volverás a Beauty Boost.</p>
+                </div>
+
+                <div id="paymentSelectionMessage" class="checkout-payment-selection-message" aria-live="polite"></div>
+                <div class="checkout-flex-between mt-30">
+                    <button type="button" id="btnVolverPaso1" class="checkout-text-btn">← Volver a Entrega</button>
+                    <button type="button" id="btnConfirmarPago" class="btn-primary-brown">Selecciona un método de pago →</button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- COLUMNA DERECHA: RESUMEN DE COMPRA -->
+        <div class="checkout-summary-container" id="rightSummaryContainer">
+            <div class="checkout-summary-header">
+                <h3 class="checkout-summary-title">Resumen del pedido</h3>
+                <span class="checkout-summary-badge" id="lblNumArticulos">0 Artículos</span>
+            </div>
+
+            <!-- CUPÓN -->
+            <div class="checkout-coupon-box">
+                <input type="text" placeholder="Código promo (Ej: BOOST10)" class="checkout-input-coupon">
+                <button type="button" class="checkout-coupon-btn">Aplicar</button>
+            </div>
+
+            <!-- LISTA DE PRODUCTOS DEL CARRITO -->
+            <div id="checkoutItemsList" class="checkout-items-scroll">
+            </div>
+
+            <div class="checkout-summary-totals">
+                <div class="checkout-flex-between">
+                    <span>Subtotal productos</span>
+                    <span id="checkoutSubtotal">$0</span>
+                </div>
+                <div class="checkout-flex-between">
+                    <span>Costo de Envío</span>
+                    <span id="checkoutCostEnvio" class="checkout-price-green">GRATIS</span>
+                </div>
+                <div class="checkout-flex-between checkout-border-bottom">
+                    <span>Descuento aplicado</span>
+                    <span>-$0</span>
+                </div>
+                <div class="checkout-flex-between checkout-total-row">
+                    <span>Total Estimado</span>
+                    <span id="checkoutTotal" class="checkout-total-color">$0</span>
+                </div>
+            </div>
+
+            <div class="checkout-security-notes">
+                <div>🛡️ Pago 100% Seguro cifrado SSL de 256-bit</div>
+                <div>🔄 Garantía de cambio sin costo por 30 días</div>
+                <div>🌿 Fórmulas limpias, veganas y cruelty-free certificadas</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- PASO 3: CONFIRMACIÓN Y ESTADO DEL PEDIDO -->
+    <div id="viewStep3" class="checkout-confirmation-view" hidden>
+
+        <!-- HEADER DE LOGO EXCLUSIVO PARA IMPRESIÓN -->
+        <div class="print-logo-header">
+            <div class="checkout-print-brand">BEAUTY BOOST</div>
+            <div class="checkout-print-meta">COMPROBANTE OFICIAL DE COMPRA<br>www.beautyboost.com.co</div>
+        </div>
+
+        <div class="checkout-confirmation-hero">
+            <div class="no-print checkout-success-icon">✓</div>
+            <span class="checkout-order-number-badge" id="lblOrdenConfirmadaNum">ORDEN CONFIRMADA #BB-89241</span>
+            <h1 class="checkout-success-title" id="lblGraciasCompra">¡Gracias por tu compra! ✨</h1>
+            <p class="checkout-success-desc">Tu pedido fue registrado correctamente. El pago quedó programado como <strong>efectivo contra entrega</strong>.</p>
+            <div class="checkout-success-date" id="lblFechaConfirmacion">📅 Pedido preparado para despacho</div>
+        </div>
+
+        <div class="checkout-confirmation-grid">
+
+            <div class="checkout-confirmation-col">
+
+                <div class="checkout-card-box">
+                    <div class="checkout-card-header">
+                        <strong class="checkout-card-title">📦 Estado del Pedido</strong>
+                        <span class="checkout-badge-green">EN TIEMPO</span>
+                    </div>
+
+                    <div class="checkout-current-status-badge"><span class="status-pulse"></span><span id="checkoutCurrentStatus">📦 Pendiente</span><small>Estado actual del pedido</small></div>
+                </div>
+
+                <div class="checkout-card-box">
+                    <div class="checkout-info-label">DESTINO DEL PAQUETE</div>
+                    <h4 class="checkout-info-subtitle">Dirección de Entrega</h4>
+                    <p class="checkout-address-block" id="confirmacionDireccionTexto">
+                        Sin dirección registrada.
+                    </p>
+                </div>
+
+                <div class="checkout-card-box">
+                    <div class="checkout-info-label">MÉTODO DE PAGO</div>
+                    <h4 class="checkout-info-subtitle">Método de Pago</h4>
+                    <div class="checkout-flex-between-center">
+                        <div class="checkout-payment-desc">📦 <strong>Efectivo contra entrega</strong><br>Pago pendiente al recibir el pedido</div>
+                        <span class="checkout-badge-green">Contra entrega</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="checkout-card-box">
+                <div class="checkout-summary-header">
+                    <h3 class="checkout-summary-title">Artículos Comprados</h3>
+                    <span class="checkout-text-muted-xs">Boutique Bag</span>
+                </div>
+
+                <div id="confirmedItemsList" class="checkout-confirmed-list">
+                </div>
+
+                <div class="checkout-summary-totals">
+                    <div class="checkout-flex-between">
+                        <span>Subtotal</span>
+                        <span id="finalSubtotal">$0</span>
+                    </div>
+                    <div class="checkout-flex-between">
+                        <span>Envío Nacional</span>
+                        <span class="checkout-price-green">GRATIS</span>
+                    </div>
+                    <div class="checkout-flex-between checkout-border-bottom">
+                        <span>Impuestos IVA (19% incluido)</span>
+                        <span id="finalIva">$0</span>
+                    </div>
+                    <div class="checkout-flex-between checkout-total-row">
+                        <span>Total del pedido</span>
+                        <span id="finalTotal" class="checkout-total-color">$0</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- BOTONES FINALES -->
+        <div class="no-print checkout-final-buttons">
+            <a id="seguirComprandoLink" href="/Usuario/Producto.html" class="btn-primary-brown checkout-anchor-btn">🛍️ Seguir comprando en el catálogo</a>
+        </div>
+
+    </div>
+
+</main>
+
+<script type="module" src="/js/pages/usuario/checkout.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beauty Boost - Carrito</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="catalog-page" data-context-path="" data-cloudinary-base="https://res.cloudinary.com/dxxi1h8i8/image/upload/v1756847815/">
+
+<!-- HEADER SUPERIOR ESTRUCTURADO -->
+<header class="custom-header">
+    <div class="header-top-row">
+        <div class="header-logo-circle">
+            <img src="https://res.cloudinary.com/rzxmfg9i/image/upload/v1789523154/logo.png" alt="Logo Beauty Boost">
+        </div>
+        <div class="app-name-oval">
+            <h1>BEAUTY BOOST</h1>
+        </div>
+        <div class="header-right-space"></div>
+    </div>
+</header>
+
+<!-- CAJA DE DEPURACIÓN TEMPORAL -->
+<div class="cart-debug-box">
+    <strong>[Depuración]:</strong> Correo detectado en sesión: <span id="debugEmail" class="cart-debug-bold"></span> |
+    Llave de LocalStorage: <span id="debugKey" class="cart-debug-bold"></span> |
+    Contenido bruto: <span id="debugContent"></span>
+</div>
+
+<!-- CONTENEDOR PRINCIPAL DEL CARRITO -->
+<main class="cart-main-container">
+    <div class="cart-header-title-box">
+        <a id="cartBackLink" href="/Usuario/Producto.html" class="cart-back-link">← Volver a productos</a>
+        <h2 class="cart-main-title">Tu Carrito</h2>
+    </div>
+
+    <div class="cart-grid-layout">
+        <div id="cartItemsContainer" class="cart-items-box">
+            <!-- Se llena con JS -->
+        </div>
+
+        <div class="cart-summary-box">
+            <h3 class="cart-summary-title">Resumen</h3>
+            <div class="cart-summary-row">
+                <span>Subtotal</span><span id="lblSubtotal">$0</span>
+            </div>
+            <div class="cart-summary-row">
+                <span>Envío</span><span id="lblEnvio">$0</span>
+            </div>
+            <div class="cart-summary-row">
+                <span>Impuestos (5%)</span><span id="lblImpuestos">$0</span>
+            </div>
+            <div class="cart-summary-total-row">
+                <span>Total</span><span id="lblTotal" class="cart-total-value">$0</span>
+            </div>
+            <button type="button" id="btnPagar" class="cart-btn-checkout">IR A PAGAR</button>
+        </div>
+    </div>
+</main>
+
+<script type="module" src="/js/pages/usuario/carrito.js"></script>
+</body>
+</html>

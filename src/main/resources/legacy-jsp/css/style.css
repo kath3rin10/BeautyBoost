@@ -4106,3 +4106,90 @@ body.portada-page .welcome-indicators{display:none!important;}
 .bb-v5-quantity{display:flex!important;align-items:center!important;justify-content:space-between!important;margin-bottom:9px!important;color:#564149!important;font-size:10px!important;font-weight:800!important}
 .bb-v5-add{width:100%!important;min-height:50px!important;border:0!important;border-radius:12px!important;background:linear-gradient(135deg,#9d3455,#b74668)!important;color:#fff!important;font-size:14px!important;font-weight:900!important;cursor:pointer!important;box-shadow:0 9px 20px rgba(157,52,85,.18)!important}.bb-v5-add:disabled{opacity:.45!important;cursor:not-allowed!important}
 @media(max-width:760px){.bb-v5-overlay.modal-visible{padding:10px!important}.bb-v5-modal{width:96vw!important;height:94vh!important;grid-template-columns:1fr!important;grid-template-rows:300px minmax(0,1fr)!important;border-radius:20px!important}.bb-v5-gallery{padding:17px!important}.bb-v5-gallery-label{padding-bottom:8px!important;font-size:7px!important}.bb-v5-main-image{padding:14px!important}.bb-v5-gallery-footer{height:52px!important}.bb-v5-thumb{width:44px!important;height:44px!important;flex-basis:44px!important}.bb-v5-swatch{width:34px!important;height:34px!important;flex-basis:34px!important}.bb-v5-details-scroll{padding:24px 20px 16px!important}.bb-v5-title{font-size:28px!important;margin-right:30px!important}.bb-v5-price{font-size:25px!important}.bb-v5-purchase{padding:11px 20px 15px!important}}
+
+/* ==========================================================
+   BEAUTY BOOST — AJUSTE FINO CARRITO (ALINEACIÓN + BOTONES)
+   ========================================================== */
+.cart-breadcrumb-wrap,
+.cart-page-heading,
+.cart-grid-layout {
+    width: min(1180px, calc(100% - 48px));
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box;
+}
+
+.cart-breadcrumb-wrap {
+    margin-top: 24px !important;
+    margin-bottom: 12px !important;
+}
+
+.cart-page-heading {
+    margin-bottom: 24px !important;
+}
+
+.cart-page-heading .cart-section-title,
+.cart-page-heading h1,
+.cart-page-heading h2 {
+    margin: 0 !important;
+    font-family: 'Playfair Display', Georgia, serif !important;
+    color: #3a2830 !important;
+}
+
+.cart-empty-btn,
+a.cart-empty-btn,
+button.cart-empty-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    min-width: 165px !important;
+    padding: 10px 18px !important;
+    border-radius: 9px !important;
+    background: #6b2d3d !important;
+    color: #fff !important;
+    font-family: 'Poppins', Arial, sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.8px !important;
+    text-transform: uppercase !important;
+    text-decoration: none !important;
+    box-shadow: 0 6px 16px rgba(107, 45, 61, 0.16) !important;
+}
+
+.cart-empty-btn:hover,
+a.cart-empty-btn:hover,
+button.cart-empty-btn:hover {
+    background: #55212f !important;
+    transform: translateY(-1px) !important;
+}
+
+.cart-summary-box {
+    background: #fff !important;
+    border: 1px solid #eadde1 !important;
+    border-radius: 22px !important;
+    padding: 26px !important;
+    box-shadow: 0 12px 32px rgba(112, 55, 75, 0.08) !important;
+    box-sizing: border-box !important;
+}
+
+.cart-summary-box button,
+.cart-summary-box .btn-primary-cart,
+.cart-summary-box [id*="pagar"],
+.cart-summary-box [id*="Pagar"] {
+    width: 100% !important;
+    margin-top: 14px !important;
+    padding: 12px 16px !important;
+    border: 0 !important;
+    border-radius: 10px !important;
+    background: #6b2d3d !important;
+    color: #fff !important;
+    font-family: 'Poppins', Arial, sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.9px !important;
+    text-transform: uppercase !important;
+    cursor: pointer !important;
+    opacity: 1 !important;
+    filter: none !important;
+}

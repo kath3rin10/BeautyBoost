@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beauty Boost | Catálogo e Inventario</title>
+    <link rel="stylesheet" href="/Vista/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bb-admin-body" data-admin-title="CATÁLOGO E INVENTARIO" data-context-path="" data-cloudinary-base="https://res.cloudinary.com/dxxi1h8i8/image/upload/v1756847815/">
+<!-- SIDEBAR ADMIN -->
+<aside id="adminSidebar" class="bb-sidebar" aria-label="Menú de administración">
+    <div class="bb-sidebar-brand">
+        <img src="https://res.cloudinary.com/dxxi1h8i8/image/upload/v1756847815/logo.png" alt="Beauty Boost">
+        <span>BEAUTY BOOST</span>
+    </div>
+    <nav class="bb-sidebar-nav">
+        <a href="/Administrador/Admin_dashboard.html" class="bb-nav-link"><i class="fas fa-chart-line"></i> Dashboard</a>
+        <a href="/Administrador/Admin_productos.html" class="bb-nav-link active"><i class="fas fa-boxes-stacked"></i> Productos</a>
+        <a href="/Administrador/Admin_pedidos.html" class="bb-nav-link"><i class="fas fa-bag-shopping"></i> Pedidos</a>
+        <a href="/Administrador/Admin_usuarios.html" class="bb-nav-link"><i class="fas fa-users"></i> Usuarios</a>
+        <a href="/Administrador/Admin_resenas.html" class="bb-nav-link"><i class="fas fa-star"></i> Reseñas</a>
+        <a href="/home.html" class="bb-nav-link"><i class="fas fa-store"></i> Ver tienda</a>
+    </nav>
+</aside>
+
+<main class="bb-main">
+    <!-- TOPBAR ADMIN -->
+    <header class="bb-topbar">
+        <div class="bb-topbar-left">
+            <button type="button" id="sidebarToggleBtn" class="bb-menu-toggle" aria-label="Alternar menú">
+                <i class="fas fa-bars"></i>
+            </button>
+            <h1 id="adminTopbarTitle" class="bb-topbar-title">CATÁLOGO E INVENTARIO</h1>
+        </div>
+        <div class="bb-topbar-right">
+            <a href="/Administrador/Admin_usuario_perfil.html" id="adminUserNameLink" class="bb-topbar-user">
+                <i class="fas fa-user-shield"></i>
+                <span id="adminUserNameText">Administrador</span>
+            </a>
+            <a href="/login.html" id="adminLogoutLink" class="bb-topbar-logout" title="Cerrar sesión">
+                <i class="fas fa-right-from-bracket"></i> Salir
+            </a>
+        </div>
+    </header>
+
+    <section class="bb-content">
+        <div id="adminMensajeExito" class="admin-alert success" style="display: none;">
+            <i class="fas fa-circle-check"></i> <span id="adminMensajeExitoText"></span>
+        </div>
+        <div id="adminMensajeError" class="admin-alert error" style="display: none;">
+            <i class="fas fa-triangle-exclamation"></i> <span id="adminMensajeErrorText"></span>
+        </div>
+
+        <div class="products-toolbar">
+            <div class="products-toolbar-copy">
+                <span class="eyebrow">CENTRO DE CONTROL</span>
+                <h2>Catálogo e inventario</h2>
+                <p>Administra productos, stock, categorías e imágenes desde un único panel.</p>
+            </div>
+            <div class="products-toolbar-actions">
+                <div class="category-count">
+                    <i class="fas fa-layer-group"></i>
+                    <span><strong id="totalCategoriasCount">0</strong> categorías</span>
+                </div>
+                <div class="products-quick-actions" aria-label="Acciones rápidas del catálogo">
+                    <button class="products-quick-btn quick-category" type="button" data-modal-open="categoriasModal" title="Crear y gestionar categorías">
+                        <i class="fas fa-tags"></i><span>Nueva categoría</span>
+                    </button>
+                    <button class="products-quick-btn quick-product" type="button" data-modal-open="crearProductoModal" title="Agregar un nuevo producto">
+                        <i class="fas fa-plus"></i><span>Nuevo producto</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <section class="content-card">
+            <div class="card-header">
+                <div>
+                    <h3>Inventario general</h3>
+                    <span id="totalProductosTexto">0 productos encontrados.</span>
+                </div>
+            </div>
+            <div class="data-table-wrap">
+                <table class="data-table admin-products-table">
+                    <thead>
+                    <tr>
+                        <th>Imagen</th><th>ID</th><th>Producto</th><th>Categoría</th>
+                        <th>Precio</th><th>Stock</th><th>Estado</th><th>Acciones</th>
+                    </tr>
+                    </thead>
+                    <tbody id="inventarioProductosBody">
+                    <tr><td colspan="8" class="empty-admin-state">No hay productos registrados en el inventario.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </section>
+
+    <!-- FOOTER ADMIN -->
+    <footer class="bb-admin-footer">
+        <span>Beauty Boost · Panel Administrativo</span>
+    </footer>
+</main>
+
+<!-- Modal: gestión de categorías -->
+<div class="bb-modal-overlay" id="categoriasModal" hidden>
+    <div class="bb-modal-card bb-modal-wide" role="dialog" aria-modal="true" aria-labelledby="categoriasTitulo">
+        <div class="bb-modal-head">
+            <div><span class="eyebrow">CATÁLOGO</span><h2 id="categoriasTitulo">Gestionar categorías</h2><p class="modal-subtitle">Crea, edita o elimina las categorías utilizadas por los productos.</p></div>
+            <button type="button" class="bb-modal-close" data-modal-close aria-label="Cerrar"><i class="fas fa-xmark"></i></button>
+        </div>
+        <form id="crearCategoriaForm" class="category-create-form" action="/CategoriaServlet" method="POST">
+            <input type="hidden" name="action" value="crear">
+            <div class="category-create-copy"><span class="eyebrow">NUEVA CATEGORÍA</span><strong>Añade una categoría al catálogo</strong><small>El nombre quedará disponible para asignarlo a nuevos productos.</small></div>
+            <label class="category-create-field"><span>Nombre</span><input class="form-control" type="text" name="nombreCategoria" maxlength="45" required placeholder="Ej. Cuidado facial"></label>
+            <button class="btn-admin" type="submit"><i class="fas fa-plus"></i><span>Crear categoría</span></button>
+        </form>
+        <div class="data-table-wrap">
+            <table class="data-table category-table">
+                <thead><tr><th>ID</th><th>Nombre</th><th>Acciones</th></tr></thead>
+                <tbody id="listaCategoriasBody">
+                <tr><td colspan="3" class="category-empty">No hay categorías registradas.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: editar categoría -->
+<div class="bb-modal-overlay" id="editarCategoriaModal" hidden>
+    <div class="bb-modal-card" role="dialog" aria-modal="true" aria-labelledby="editarCategoriaTitulo">
+        <div class="bb-modal-head"><div><span class="eyebrow">CATÁLOGO</span><h2 id="editarCategoriaTitulo">Editar categoría</h2></div><button type="button" class="bb-modal-close" data-modal-close aria-label="Cerrar"><i class="fas fa-xmark"></i></button></div>
+        <form id="editarCategoriaForm" action="/CategoriaServlet" method="POST">
+            <input type="hidden" name="action" value="editar"><input type="hidden" name="idCategoria" id="editCategoriaId">
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:10px;font-weight:600;color:#66565b;">Nombre categoría<input class="form-control" type="text" name="nombreCategoria" id="editCategoriaNombre" maxlength="45" required></label>
+            <div class="modal-actions"><button type="button" class="btn-secondary" data-modal-close>Cancelar</button><button class="btn-admin" type="submit"><i class="fas fa-save"></i> Guardar cambios</button></div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal: crear -->
+<div class="bb-modal-overlay" id="crearProductoModal" hidden>
+    <div class="bb-modal-card bb-modal-wide" role="dialog" aria-modal="true" aria-labelledby="crearProductoTitulo">
+        <div class="bb-modal-head">
+            <div><span class="eyebrow">NUEVO PRODUCTO</span><h2 id="crearProductoTitulo">Agregar producto</h2><p class="modal-subtitle">Completa la información del producto.</p></div>
+            <button type="button" class="bb-modal-close" data-modal-close aria-label="Cerrar"><i class="fas fa-xmark"></i></button>
+        </div>
+        <form id="crearProductoForm" action="/AdminProductoServlet" method="POST" class="admin-create-grid">
+            <input type="hidden" name="action" value="crear">
+            <label>Nombre producto<input class="form-control" type="text" name="nombre" required maxlength="150"></label>
+            <label>Precio (COP)<input class="form-control" type="number" name="precio" min="0" step="0.01" required></label>
+            <label>Stock<input class="form-control" type="number" name="stock" min="0" required></label>
+            <label>Estado<select class="form-control" name="estado"><option value="Activo">Activo</option><option value="Inactivo">Inactivo</option></select></label>
+            <label>Categoría<select class="form-control" id="crearCategoriaSelect" name="categoriaId" required><option value="">Seleccione...</option></select></label>
+            <label>Subcategoría<select class="form-control" id="crearSubcategoria" name="subcategoriaId"><option value="">Sin subcategoría</option></select></label>
+            <label class="full">Descripción<textarea class="form-control" name="descripcion" rows="4" maxlength="1000" placeholder="Descripción del producto"></textarea></label>
+            <label class="full">Imagen de Cloudinary<input class="form-control" type="text" name="imagenUrl" placeholder="nombre-del-archivo.png" required><small>Puedes pegar el nombre del archivo o una URL de Cloudinary. En la BD solo se guarda el nombre/referencia.</small></label>
+            <div class="modal-actions full"><button type="button" class="btn-secondary" data-modal-close>Cancelar</button><button class="btn-admin" type="submit"><i class="fas fa-save"></i> Guardar producto</button></div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal: editar -->
+<div class="bb-modal-overlay" id="editarProductoModal" hidden>
+    <div class="bb-modal-card bb-modal-wide" role="dialog" aria-modal="true" aria-labelledby="editarProductoTitulo">
+        <div class="bb-modal-head">
+            <div><span class="eyebrow">INVENTARIO</span><h2 id="editarProductoTitulo">Editar producto</h2><p class="modal-subtitle">Actualiza los datos. La imagen se identifica con un nombre/referencia de Cloudinary; también puedes pegar su URL.</p></div>
+            <button type="button" class="bb-modal-close" data-modal-close aria-label="Cerrar"><i class="fas fa-xmark"></i></button>
+        </div>
+        <form id="editarProductoForm" action="/AdminProductoServlet" method="POST" class="admin-create-grid">
+            <input type="hidden" name="action" value="actualizar"><input type="hidden" name="idProducto" id="editIdProducto"><input type="hidden" name="imagenActual" id="editImagenActual">
+            <label>Nombre producto<input class="form-control" type="text" name="nombre" id="editNombre" required maxlength="150"></label>
+            <label>Precio (COP)<input class="form-control" type="number" name="precio" id="editPrecio" min="0" step="0.01" required></label>
+            <label>Stock<input class="form-control" type="number" name="stock" id="editStock" min="0" required></label>
+            <label>Estado<select class="form-control" name="estado" id="editEstado"><option value="Activo">Activo</option><option value="Inactivo">Inactivo</option></select></label>
+            <label>Categoría<select class="form-control" name="categoriaId" id="editCategoria" required><option value="">Seleccione...</option></select></label>
+            <label>Subcategoría<select class="form-control" name="subcategoriaId" id="editSubcategoria"><option value="">Sin subcategoría</option></select></label>
+            <label class="full">Descripción<textarea class="form-control" name="descripcion" id="editDescripcion" rows="4" maxlength="1000"></textarea></label>
+            <label class="full">Imagen de Cloudinary<input class="form-control" type="text" name="imagenUrl" id="editImagenUrl" placeholder="nombre-del-archivo.png"><small>Nombre del archivo o URL de Cloudinary. Se guarda únicamente la referencia.</small></label>
+            <div class="modal-actions full"><button type="button" class="btn-secondary" data-modal-close>Cancelar</button><button class="btn-admin" type="submit"><i class="fas fa-save"></i> Guardar cambios</button></div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal: ver -->
+<div class="bb-modal-overlay" id="verProductoModal" hidden>
+    <div class="bb-modal-card bb-modal-wide" role="dialog" aria-modal="true" aria-labelledby="verProductoTitulo">
+        <div class="bb-modal-head">
+            <div><span class="eyebrow">DETALLE DEL PRODUCTO</span><h2 id="verProductoTitulo">Información</h2></div>
+            <button type="button" class="bb-modal-close" data-modal-close aria-label="Cerrar"><i class="fas fa-xmark"></i></button>
+        </div>
+        <div class="product-view-grid">
+            <div class="product-view-image"><img id="viewImagen" src="/Vista/img/default.jpg" alt="Producto"></div>
+            <div class="product-view-info">
+                <span class="status-badge active" id="viewEstado">Activo</span>
+                <h3 id="viewNombre">Producto</h3>
+                <div class="product-view-price" id="viewPrecio">$0</div>
+                <div class="product-view-meta">
+                    <div><small>ID</small><strong id="viewId">#0</strong></div>
+                    <div><small>Stock</small><strong id="viewStock">0</strong></div>
+                    <div><small>Categoría</small><strong id="viewCategoria">Sin categoría</strong></div>
+                </div>
+                <div class="product-description" id="viewDescripcion">Sin descripción registrada.</div>
+            </div>
+        </div>
+        <div class="modal-actions"><button type="button" class="btn-admin" data-modal-close>Cerrar</button></div>
+    </div>
+</div>
+
+<script type="module" src="/js/pages/admin/adminProductos.js"></script>
+<script src="/Vista/js/admin-layout.js"></script>
+</body>
+</html>

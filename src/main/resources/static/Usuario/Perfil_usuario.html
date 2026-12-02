@@ -1,0 +1,395 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beauty Boost - Mi Perfil</title>
+    <link rel="stylesheet" href="/css/style.css?v=20261001-logo">
+</head>
+<body class="profile-page" data-context-path="" data-cloudinary-base="https://res.cloudinary.com/dxxi1h8i8/image/upload/v1756847815/" data-user-email="" data-logged-in="false">
+
+<!-- HEADER PRINCIPAL: misma estructura visual del catálogo -->
+<header class="custom-header profile-store-header">
+    <div class="header-top-row">
+        <div class="header-logo-circle">
+            <img src="https://res.cloudinary.com/dxxi1h8i8/image/upload/v1756847815/logo.png" alt="Logo Beauty Boost">
+        </div>
+        <div class="app-name-oval"><h1>BEAUTY BOOST</h1></div>
+        <div class="header-right-space"></div>
+    </div>
+</header>
+<nav class="horizontal-navbar profile-store-navbar">
+    <div class="navbar-categories">
+        <a href="/Usuario/Producto.html" class="navbar-link">Todo</a>
+        <a href="/Usuario/Producto.html?categoria=maquillaje" class="navbar-link">Maquillaje</a>
+        <a href="/Usuario/Producto.html?categoria=cuidado-facial" class="navbar-link">Cuidado Facial</a>
+        <a href="/Usuario/Producto.html?categoria=brochas" class="navbar-link">Brochas</a>
+        <a href="/Usuario/Producto.html?categoria=novedades" class="navbar-link">Novedades</a>
+        <a href="/Usuario/Producto.html?categoria=mas-vendidos" class="navbar-link">Más Vendidos</a>
+    </div>
+    <div class="navbar-right">
+        <a href="/Usuario/Perfil_usuario.html" class="header-user navbar-user-name" title="Mi Perfil"><span class="header-user-icon">👤</span><strong id="navbarUserNombre">Mi Perfil</strong></a>
+        <a href="/Usuario/Producto_Carrito.html" class="navbar-icon-btn cart-nav-button" title="Carrito">🛒</a>
+    </div>
+</nav>
+
+<!-- CONTENEDOR PRINCIPAL PERFIL -->
+<main class="profile-container">
+
+    <div id="perfilMensajeExito" class="alert-box alert-success" style="display: none;"></div>
+    <div id="perfilMensajeError" class="alert-box alert-danger" style="display: none;"></div>
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb">
+        <a href="/Usuario/Producto.html">🏠 Inicio (Catálogo)</a>
+        <span class="breadcrumb-separator">&gt;</span>
+        <span id="lblBreadcrumbCurrent" class="breadcrumb-current">Información Personal</span>
+    </div>
+
+    <!-- HERO CARD -->
+    <section class="hero-profile-card">
+        <div class="profile-info-left">
+            <img src="https://res.cloudinary.com/dxxi1h8i8/image/upload/v1756847815/logo.png" alt="Avatar" class="avatar-img">
+            <div>
+                <h2 class="profile-user-title"><span id="heroNombreCompleto"></span> <span id="heroBadgeTipoUsuario" class="badge-vip">CLIENTE</span></h2>
+                <div class="profile-meta-row">
+                    <span id="heroCorreo">✉ </span>
+                    <span id="heroTelefono">📱 </span>
+                    <span id="heroDocumento">🆔 Doc: </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-group">
+            <div class="stat-card">
+                <span class="stat-number" id="statTotalPedidos">0</span>
+                <span class="stat-label">Pedidos</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" id="statTotalResenas">0</span>
+                <span class="stat-label">Reseñas</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" id="statTotalDirecciones">0</span>
+                <span class="stat-label">Direcciones</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- LAYOUT GRID -->
+    <div class="profile-grid-layout">
+
+        <!-- SIDEBAR -->
+        <aside>
+            <div class="sidebar-card">
+                <span class="sidebar-title-label">Centro de Control</span>
+                <div class="menu-list">
+                    <button type="button" class="menu-btn active" id="btnTab1" data-tab="tab1" data-title="Información Personal">
+                        <span>👤 Información Personal</span>
+                        <span>›</span>
+                    </button>
+                    <button type="button" class="menu-btn" id="btnTab2" data-tab="tab2" data-title="Direcciones de Envío">
+                        <span>📍 Direcciones de Envío</span>
+                        <span class="menu-badge-count" id="badgeTotalDirecciones">0</span>
+                    </button>
+                    <button type="button" class="menu-btn" id="btnTab3" data-tab="tab3" data-title="Mis Pedidos e Historial">
+                        <span>📦 Mis Pedidos e Historial</span>
+                        <span class="menu-badge-count" id="badgeTotalPedidos">0</span>
+                    </button>
+                    <button type="button" class="menu-btn" id="btnTab4" data-tab="tab4" data-title="Mis Reseñas y Opiniones">
+                        <span>✍️ Mis Reseñas y Opiniones</span>
+                        <span class="menu-badge-count" id="badgeTotalResenas">0</span>
+                    </button>
+                    <button type="button" class="menu-btn" id="btnTab5" data-tab="tab5" data-title="Seguridad y Privacidad">
+                        <span>🛡️ Seguridad y Privacidad</span>
+                        <span>›</span>
+                    </button>
+                    <button type="button" class="menu-btn" id="btnTab6" data-tab="tab6" data-title="Mis Favoritos">
+                        <span>♥ Mis Favoritos</span>
+                        <span class="menu-badge-count" id="favoritesCountBadge">0</span>
+                    </button>
+                </div>
+
+                <a href="/LoginServlet?action=logout" id="logoutLink" class="logout-link">
+                    <button class="btn-logout" type="button">🚪 Cerrar Sesión</button>
+                </a>
+            </div>
+        </aside>
+
+        <!-- PANEL PRINCIPAL -->
+        <section class="content-panel">
+
+            <!-- PESTAÑA 1 -->
+            <div class="tab-content active" id="tab1">
+                <div class="panel-header-block">
+                    <h3>Información Personal</h3>
+                    <p>Actualiza tus datos registrados en el sistema.</p>
+                </div>
+
+                <form action="/PerfilServlet" method="POST" id="formActualizarDatos">
+                    <input type="hidden" name="action" value="actualizarDatos">
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label>Tipo de Documento</label>
+                            <select class="form-control" id="selectTipoDocumento" name="tipoDocumentoDisplay" disabled></select>
+                            <input type="hidden" name="tipoDocumento" id="hiddenTipoDocumento" value="">
+                        </div>
+                        <div class="form-group">
+                            <label>Número de Identificación</label>
+                            <input type="text" class="form-control" id="inputNumeroIdentificacion" name="numeroIdentificacion" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Nombres</label>
+                            <input type="text" class="form-control" id="inputNombre" name="nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Apellidos</label>
+                            <input type="text" class="form-control" id="inputApellido" name="apellido" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Teléfono móvil</label>
+                            <input type="text" class="form-control" id="inputTelefono" name="telefono" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Correo Electrónico</label>
+                            <input type="email" class="form-control" id="inputCorreo" name="correo" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Fecha de Nacimiento</label>
+                            <input type="date" class="form-control" id="inputFechaNacimiento" name="fechaNacimiento">
+                        </div>
+                        <div class="form-submit-container">
+                            <button type="submit" class="btn-action-primary">Guardar Cambios</button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- GESTIÓN DE DATOS SENSIBLES -->
+                <div style="margin-top: 25px; padding: 18px; background: #fff8f6; border: 1px solid #e8d5d0; border-radius: 8px;">
+                    <h4 style="margin-bottom: 6px; color: #5a3e36; font-size: 15px;">🔒 Gestión de Datos Sensibles</h4>
+                    <p style="font-size: 13px; color: #666; margin-bottom: 12px;">¿Necesitas modificar tu Tipo de Documento, Número de Identificación o Fecha de Nacimiento? Envía una solicitud formal al equipo de soporte.</p>
+                    <button type="button" id="btnAbrirModalSensible" style="background-color: #7d5a50; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: bold;">Solicitar Modificación de Datos Sensibles</button>
+                </div>
+
+                <!-- MODAL FORMULARIO DE SOLICITUD -->
+                <div id="customModalSensible" style="display:none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.4); justify-content: center; align-items: center; z-index: 9999;">
+                    <div style="background: #ffffff; padding: 30px; border-radius: 12px; max-width: 450px; width: 90%; text-align: left; box-shadow: 0 10px 30px rgba(90, 62, 54, 0.25); border: 1px solid #e8d5d0; font-family: inherit;">
+                        <div style="text-align: center; font-size: 28px; margin-bottom: 5px;">🔒</div>
+                        <h3 style="color: #5a3e36; margin-bottom: 8px; font-size: 17px; text-align: center;">Solicitud de Modificación de Datos Sensibles</h3>
+                        <p style="color: #666; font-size: 13px; line-height: 1.4; margin-bottom: 15px; text-align: center;">Indica el motivo por el cual necesitas modificar tus datos sensibles:</p>
+
+                        <form action="/PerfilServlet" method="POST" id="formDatosSensibles">
+                            <input type="hidden" name="action" value="solicitarDatosSensibles">
+                            <div style="margin-bottom: 15px;">
+                                <textarea name="motivo" id="motivoDatosSensibles" rows="4" placeholder="Escribe aquí detalladamente el motivo..." required style="width: 100%; padding: 10px; border: 1px solid #e8d5d0; border-radius: 6px; font-size: 13px; font-family: inherit; resize: vertical; box-sizing: border-box;"></textarea>
+                            </div>
+                            <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                                <button type="button" id="btnCerrarModalSensible" style="background-color: #e8d5d0; color: #5a3e36; border: none; padding: 9px 18px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: bold;">Cancelar</button>
+                                <button type="submit" style="background-color: #7d5a50; color: white; border: none; padding: 9px 18px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: bold;">Enviar Solicitud</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- PESTAÑA 2 -->
+            <div class="tab-content" id="tab2">
+                <div class="panel-header-block">
+                    <h3>Direcciones de Envío</h3>
+                    <p>Gestión de direcciones registradas.</p>
+                </div>
+
+                <div class="grid-direcciones" id="listaDireccionesContainer"></div>
+
+                <div class="seccion-agregar-dir">
+                    <h4>+ Agregar Nueva Dirección</h4>
+                    <form action="/PerfilServlet" method="POST" id="formAgregarDireccion">
+                        <input type="hidden" name="action" value="agregarDireccion">
+                        <div class="form-group">
+                            <label>Dirección de Envío</label>
+                            <input type="text" class="form-control" name="direccion_envio" placeholder="Ej: Calle 100 # 15-20" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Ciudad</label>
+                            <select class="form-control" id="selectCiudadDireccion" name="id_ciudad" required>
+                                <option value="" disabled selected>-- Selecciona una ciudad --</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-action-primary margin-top-sm">Guardar Dirección</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- PESTAÑA 3 -->
+            <div class="tab-content" id="tab3">
+                <div class="panel-header-block">
+                    <h3>Mis Pedidos e Historial</h3>
+                    <p>Revisa tus compras y deja una reseña cuando el pedido haya sido entregado.</p>
+                </div>
+
+                <div class="orders-list" id="listaPedidosContainer"></div>
+            </div>
+
+            <!-- PESTAÑA 4 -->
+            <div class="tab-content" id="tab4">
+                <div class="panel-header-block">
+                    <h3>Mis Reseñas y Opiniones</h3>
+                    <p>Tus opiniones registradas.</p>
+                </div>
+
+                <div id="listaResenasContainer"></div>
+            </div>
+
+            <!-- PESTAÑA 5 -->
+            <div class="tab-content" id="tab5">
+                <div class="panel-header-block">
+                    <h3>Seguridad y Privacidad</h3>
+                    <p>Aquí encontrarás los términos, condiciones y tu autorización para el tratamiento de datos personales.</p>
+                </div>
+
+                <section class="terms-privacy-card">
+                    <div class="terms-privacy-icon">📜</div>
+                    <div class="terms-privacy-copy">
+                        <span class="privacy-kicker">TÉRMINOS Y CONDICIONES</span>
+                        <h4>Tratamiento de datos personales</h4>
+                        <p>Beauty Boost utilizará tus datos para administrar tu cuenta, procesar pedidos, gestionar entregas, atender solicitudes y mantener la seguridad de la plataforma.</p>
+                        <details class="terms-details" open>
+                            <summary>Leer términos y condiciones</summary>
+                            <div class="terms-details-body">
+                                <p><strong>1. Cuenta:</strong> la información registrada debe ser correcta y mantenerse actualizada.</p>
+                                <p><strong>2. Pedidos:</strong> los datos de contacto y dirección se usan para preparar y entregar tus compras.</p>
+                                <p><strong>3. Privacidad:</strong> la información personal no debe utilizarse para finalidades diferentes a las informadas sin la autorización correspondiente.</p>
+                                <p><strong>4. Autorización:</strong> puedes cambiar tu decisión desde este apartado cuando quieras.</p>
+                            </div>
+                        </details>
+                    </div>
+                </section>
+
+                <div class="privacy-section profile-privacy-card">
+                    <div class="privacy-section-heading">
+                        <div class="privacy-icon">🛡️</div>
+                        <div><h4>Autorización</h4><p>Selecciona la casilla para aceptar los términos y el tratamiento de tus datos personales.</p></div>
+                    </div>
+                    <form action="/PerfilServlet" method="POST" id="formAutorizacionDatos" class="privacy-consent-form">
+                        <input type="hidden" name="action" value="actualizarAutorizacion">
+                        <label class="privacy-checkbox-label">
+                            <input type="checkbox" id="checkAutorizacionDatos" name="autorizacionDatos" value="true">
+                            <span><strong>Acepto los términos y el tratamiento de mis datos personales</strong><small>Puedes cambiar esta autorización cuando quieras.</small></span>
+                        </label>
+                        <button type="submit" class="btn-action-primary privacy-save-btn">Guardar autorización</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- PESTAÑA 6 -->
+            <div class="tab-content" id="tab6">
+                <div class="panel-header-block">
+                    <h3>Mis Favoritos</h3>
+                    <p>Tu lista de productos guardados para comprar más tarde.</p>
+                </div>
+                <div id="favoritesProfileGrid" class="favorites-profile-grid"></div>
+            </div>
+
+        </section>
+    </div>
+</main>
+
+<!-- MODAL DE PRODUCTO DESDE FAVORITOS -->
+<div id="productModal" class="product-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalNombre" hidden>
+    <div class="modal-panel product-modal-panel">
+        <button type="button" data-action="close-product-modal" class="modal-close" aria-label="Cerrar detalles">×</button>
+        <div class="modal-product-image">
+            <img id="modalImg" src="https://res.cloudinary.com/dxxi1h8i8/image/upload/v1756847815/logo.png" alt="Producto" class="modal-product-image-img">
+        </div>
+        <div class="modal-product-content">
+            <span id="modalCategoria" class="modal-category-badge">Beauty Boost</span>
+            <h2 id="modalNombre" class="modal-product-title"></h2>
+            <div id="modalPrecio" class="modal-product-price"></div>
+            <div class="modal-stock-row"><span class="modal-info-label">Disponibilidad</span><span id="modalStock" class="modal-stock">En existencia</span></div>
+            <section class="modal-detail-section"><h4>Descripción del producto</h4><p id="modalDescripcion" class="modal-product-description"></p></section>
+            <section class="modal-detail-section"><h4>Modo de empleo</h4><p id="modalModoUso" class="modal-use-text"></p></section>
+            <section class="modal-reviews-section">
+                <div class="modal-reviews-heading">
+                    <div><span class="modal-reviews-kicker">EXPERIENCIAS REALES</span><h4>Reseñas de clientes</h4></div>
+                    <div class="modal-review-summary"><strong id="modalReviewAverage">0.0</strong><span id="modalReviewStars">☆☆☆☆☆</span><small id="modalReviewCount">0 reseñas</small></div>
+                </div>
+                <div id="modalReviewsList" class="modal-reviews-list"><div class="modal-reviews-loading">Cargando opiniones…</div></div>
+                <div class="product-modal-review-box">
+                    <div class="product-modal-review-box-head"><div><strong>¿Ya probaste este producto?</strong><small>Comparte tu experiencia con estrellas y un comentario.</small></div></div>
+                    <form id="productReviewForm" class="product-review-form">
+                        <input type="hidden" id="productReviewProductId" name="productoId">
+                        <div class="product-review-stars" role="radiogroup" aria-label="Calificación de 1 a 5 estrellas">
+                            <input type="radio" id="productStar5" name="calificacion" value="5"><label for="productStar5" title="5 estrellas">★</label>
+                            <input type="radio" id="productStar4" name="calificacion" value="4"><label for="productStar4" title="4 estrellas">★</label>
+                            <input type="radio" id="productStar3" name="calificacion" value="3"><label for="productStar3" title="3 estrellas">★</label>
+                            <input type="radio" id="productStar2" name="calificacion" value="2"><label for="productStar2" title="2 estrellas">★</label>
+                            <input type="radio" id="productStar1" name="calificacion" value="1"><label for="productStar1" title="1 estrella">★</label>
+                        </div>
+                        <textarea id="productReviewComment" name="observacion" maxlength="255" placeholder="Escribe tu opinión sobre el producto..." required></textarea>
+                        <div class="product-review-form-footer"><small id="productReviewMessage" aria-live="polite"></small><button type="submit" class="modal-review-submit">Publicar Reseña</button></div>
+                    </form>
+                </div>
+            </section>
+            <div class="modal-quantity-row">
+                <span class="modal-quantity-label">Cantidad</span>
+                <div class="modal-quantity-control" aria-label="Seleccionar cantidad">
+                    <button type="button" data-action="modal-qty" data-change="-1" class="modal-qty-btn" aria-label="Disminuir cantidad">−</button>
+                    <input type="text" id="modalCantidadInput" value="1" readonly aria-label="Cantidad">
+                    <button type="button" data-action="modal-qty" data-change="1" class="modal-qty-btn" aria-label="Aumentar cantidad">+</button>
+                </div>
+            </div>
+            <button type="button" data-action="add-modal" class="modal-add-button">🛍 Agregar al Carrito</button>
+        </div>
+    </div>
+</div>
+
+<div id="customAlertModal" class="login-alert-overlay" hidden>
+    <div class="modal-panel">
+        <div class="bb-inline-5711b60f30">🔒</div>
+        <h3 class="bb-inline-5424676451">Iniciar Sesión</h3>
+        <p id="customAlertMessage" class="bb-inline-cd9b1cf8f5"></p>
+        <button type="button" data-action="go-login" class="bb-inline-d6a764f76e">IR A INICIAR SESIÓN</button>
+    </div>
+</div>
+
+<!-- MODAL DE RESEÑA -->
+<div id="reviewModal" class="review-modal" aria-hidden="true">
+    <div class="review-modal-card">
+        <button type="button" id="btnCerrarModalResena" class="review-modal-close" aria-label="Cerrar">×</button>
+        <span class="review-modal-kicker">BEAUTY BOOST · TU EXPERIENCIA</span>
+        <h3>Cuéntanos qué te pareció</h3>
+        <p class="review-modal-product" id="reviewProductName">Producto</p>
+
+        <form action="/PerfilServlet" method="POST" id="reviewForm">
+            <input type="hidden" name="action" value="publicarResena">
+            <input type="hidden" name="pedidoId" id="reviewPedidoId">
+            <input type="hidden" name="productoId" id="reviewProductoId">
+
+            <div class="star-picker" role="radiogroup" aria-label="Calificación">
+                <input type="radio" id="star5" name="calificacion" value="5"><label for="star5" title="5 estrellas">★</label>
+                <input type="radio" id="star4" name="calificacion" value="4"><label for="star4" title="4 estrellas">★</label>
+                <input type="radio" id="star3" name="calificacion" value="3"><label for="star3" title="3 estrellas">★</label>
+                <input type="radio" id="star2" name="calificacion" value="2"><label for="star2" title="2 estrellas">★</label>
+                <input type="radio" id="star1" name="calificacion" value="1"><label for="star1" title="1 estrella">★</label>
+            </div>
+            <div class="star-picker-help">Selecciona de 1 a 5 estrellas</div>
+
+            <label class="review-field-label" for="reviewComment">Tu comentario</label>
+            <textarea id="reviewComment" name="observacion" maxlength="255" rows="5"
+                      placeholder="Cuéntanos sobre la calidad, textura, empaque o cómo te fue con el producto..." required></textarea>
+            <div class="review-character-count"><span id="reviewChars">0</span>/255</div>
+
+            <button type="submit" class="review-submit-btn">Publicar Reseña <span>→</span></button>
+        </form>
+    </div>
+</div>
+
+<script>
+    window.products = window.products || [];
+</script>
+<script type="module" src="/js/pages/usuario/perfilUsuario.js"></script>
+<script src="/js/beauty-boost.js"></script>
+</body>
+</html>
+

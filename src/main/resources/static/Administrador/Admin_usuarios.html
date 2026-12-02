@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beauty Boost | Usuarios y Roles</title>
+    <link rel="stylesheet" href="/Vista/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bb-admin-body" data-admin-title="USUARIOS Y ROLES">
+<!-- SIDEBAR ADMIN -->
+<aside id="adminSidebar" class="bb-sidebar" aria-label="Menú de administración">
+    <div class="bb-sidebar-brand">
+        <img src="https://res.cloudinary.com/dxxi1h8i8/image/upload/v1756847815/logo.png" alt="Beauty Boost">
+        <span>BEAUTY BOOST</span>
+    </div>
+    <nav class="bb-sidebar-nav">
+        <a href="/Administrador/Admin_dashboard.html" class="bb-nav-link"><i class="fas fa-chart-line"></i> Dashboard</a>
+        <a href="/Administrador/Admin_productos.html" class="bb-nav-link"><i class="fas fa-boxes-stacked"></i> Productos</a>
+        <a href="/Administrador/Admin_pedidos.html" class="bb-nav-link"><i class="fas fa-bag-shopping"></i> Pedidos</a>
+        <a href="/Administrador/Admin_usuarios.html" class="bb-nav-link active"><i class="fas fa-users"></i> Usuarios</a>
+        <a href="/Administrador/Admin_resenas.html" class="bb-nav-link"><i class="fas fa-star"></i> Reseñas</a>
+        <a href="/home.html" class="bb-nav-link"><i class="fas fa-store"></i> Ver tienda</a>
+    </nav>
+</aside>
+
+<main class="bb-main">
+    <!-- TOPBAR ADMIN -->
+    <header class="bb-topbar">
+        <div class="bb-topbar-left">
+            <button type="button" id="sidebarToggleBtn" class="bb-menu-toggle" aria-label="Alternar menú">
+                <i class="fas fa-bars"></i>
+            </button>
+            <h1 id="adminTopbarTitle" class="bb-topbar-title">USUARIOS Y ROLES</h1>
+        </div>
+        <div class="bb-topbar-right">
+            <a href="/Administrador/Admin_usuario_perfil.html" id="adminUserNameLink" class="bb-topbar-user">
+                <i class="fas fa-user-shield"></i>
+                <span id="adminUserNameText">Administrador</span>
+            </a>
+            <a href="/login.html" id="adminLogoutLink" class="bb-topbar-logout" title="Cerrar sesión">
+                <i class="fas fa-right-from-bracket"></i> Salir
+            </a>
+        </div>
+    </header>
+
+    <section class="bb-content">
+        <div id="adminMensajeExito" class="admin-alert success" style="display: none;"></div>
+        <div id="adminMensajeError" class="admin-alert error" style="display: none;"></div>
+
+        <div class="admin-page-heading admin-users-heading">
+            <div>
+                <span class="eyebrow">CENTRO DE CONTROL</span>
+                <h1>Usuarios registrados</h1>
+                <p>Gestiona datos, roles y estado de las cuentas directamente desde MySQL.</p>
+            </div>
+            <div class="admin-heading-actions">
+                <button class="btn-admin" type="button" data-modal-open="crearUsuarioModal"><i class="fas fa-user-plus"></i> Agregar usuario</button>
+            </div>
+        </div>
+
+        <section class="content-card">
+            <div class="card-header">
+                <div>
+                    <h3>Usuarios registrados</h3>
+                    <span id="totalUsuariosTexto">0 registros encontrados.</span>
+                </div>
+            </div>
+            <div class="data-table-wrap">
+                <table class="data-table admin-users-table">
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Usuario</th>
+                        <th>Contacto</th>
+                        <th>Rol</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                    </thead>
+                    <tbody id="listaUsuariosBody">
+                    <tr><td colspan="6" class="empty-admin-state">No hay usuarios registrados en la base de datos.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </section>
+
+    <!-- FOOTER ADMIN -->
+    <footer class="bb-admin-footer">
+        <span>Beauty Boost · Panel Administrativo</span>
+    </footer>
+</main>
+
+<!-- MODAL: CREAR USUARIO -->
+<div class="bb-modal-overlay" id="crearUsuarioModal" hidden>
+    <div class="bb-modal-card">
+        <div class="bb-modal-head">
+            <div>
+                <span class="eyebrow">NUEVA CUENTA</span>
+                <h2>Agregar usuario</h2>
+                <p class="modal-subtitle">Registra todos los datos de la cuenta, incluida la fecha de nacimiento.</p>
+            </div>
+            <button type="button" class="bb-modal-close" data-modal-close aria-label="Cerrar"><i class="fas fa-xmark"></i></button>
+        </div>
+        <form id="crearUsuarioForm" action="/AdminUsuariosServlet" method="POST" class="admin-create-grid">
+            <input type="hidden" name="action" value="crear">
+            <label>Nombre<input class="form-control" name="nombre" required maxlength="80"></label>
+            <label>Apellido<input class="form-control" name="apellido" required maxlength="80"></label>
+            <label>Correo<input class="form-control" type="email" name="correo" required maxlength="120"></label>
+            <label>Teléfono<input class="form-control" name="telefono" data-validacion="telefono" inputmode="numeric" pattern="3[0-9]{9}" minlength="10" maxlength="10" autocomplete="tel" title="Celular colombiano: 10 dígitos y comienza por 3" required></label>
+            <label>Documento / Identificación<input class="form-control" name="identificacion" data-validacion="documento" inputmode="numeric" pattern="[0-9]{6,10}" minlength="6" maxlength="10" autocomplete="off" title="Documento colombiano: entre 6 y 10 dígitos" required></label>
+            <label>Fecha de nacimiento<input class="form-control" type="date" name="fechaNacimiento" required max="2099-12-31"></label>
+            <label>Contraseña<input class="form-control" type="password" name="clave" required minlength="8" maxlength="72"></label>
+            <label>Rol<select class="form-control" name="rolesIdRol" required><option value="2">Cliente</option><option value="1">Administrador</option></select></label>
+            <div></div>
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary" data-modal-close>Cancelar</button>
+                <button class="btn-admin" type="submit"><i class="fas fa-user-plus"></i> Crear usuario</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- MODAL: EDITAR USUARIO -->
+<div class="bb-modal-overlay" id="editarUsuarioModal" hidden>
+    <div class="bb-modal-card">
+        <div class="bb-modal-head">
+            <div>
+                <span class="eyebrow">GESTIÓN DE CUENTA</span>
+                <h2>Editar usuario</h2>
+                <p class="modal-subtitle">Actualiza todos los datos administrativos de la cuenta.</p>
+            </div>
+            <button type="button" class="bb-modal-close" data-modal-close aria-label="Cerrar"><i class="fas fa-xmark"></i></button>
+        </div>
+        <form action="/AdminUsuariosServlet" method="POST" class="admin-create-grid" id="editarUsuarioForm">
+            <input type="hidden" name="action" value="actualizarUsuarioCompleto">
+            <input type="hidden" name="idUsuario" id="editId">
+            <label>Nombre<input class="form-control" name="nombre" id="editNombre" required maxlength="80"></label>
+            <label>Apellido<input class="form-control" name="apellido" id="editApellido" required maxlength="80"></label>
+            <label>Correo<input class="form-control" type="email" name="correo" id="editCorreo" required maxlength="120"></label>
+            <label>Teléfono<input class="form-control" name="telefono" id="editTelefono" data-validacion="telefono" inputmode="numeric" pattern="3[0-9]{9}" minlength="10" maxlength="10" title="Celular colombiano: 10 dígitos y comienza por 3" required></label>
+            <label>Documento / Identificación<input class="form-control" name="numeroIdentificacion" id="editDocumento" data-validacion="documento" inputmode="numeric" pattern="[0-9]{6,10}" minlength="6" maxlength="10" title="Documento colombiano: entre 6 y 10 dígitos" required></label>
+            <label>Fecha de nacimiento<input class="form-control" type="date" name="fechaNacimiento" id="editFecha"></label>
+            <label>Tipo de documento<select class="form-control" name="tipoDocumento" id="editTipoDocumento"><option value="1">Cédula de Ciudadanía</option><option value="2">Cédula de Extranjería</option><option value="3">Pasaporte</option></select></label>
+            <label>Tipo de usuario<select class="form-control" name="tipoUsuario" id="editTipoUsuario"><option value="1">Administrador</option><option value="4">Cliente</option></select></label>
+            <label>Rol<select class="form-control" name="rolesIdRol" id="editRol" required><option value="1">Administrador</option><option value="2">Cliente</option></select></label>
+            <label>Estado<select class="form-control" name="estadoUsuario" id="editEstado" required><option value="Activo">Activo</option><option value="Inactivo">Inactivo</option></select></label>
+            <label>Autorización de datos<select class="form-control" name="autorizacionDatos" id="editAutorizacion"><option value="SI">Sí</option><option value="NO">No</option></select></label>
+            <div class="modal-actions full">
+                <button type="button" class="btn-secondary" data-modal-close>Cancelar</button>
+                <button class="btn-admin" type="submit"><i class="fas fa-save"></i> Guardar cambios</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script type="module" src="/js/pages/admin/adminUsuarios.js"></script>
+<script src="/Vista/js/admin-layout.js"></script>
+</body>
+</html>

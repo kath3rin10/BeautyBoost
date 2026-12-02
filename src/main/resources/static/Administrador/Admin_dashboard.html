@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beauty Boost | Dashboard Gerencial</title>
+    <link rel="stylesheet" href="/Vista/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bb-admin-body dashboard-page" data-admin-title="GERENCIA GENERAL: DASHBOARD UNIFICADO">
+<!-- SIDEBAR ADMIN -->
+<aside id="adminSidebar" class="bb-sidebar" aria-label="Menú de administración">
+    <div class="bb-sidebar-brand">
+        <img src="https://res.cloudinary.com/dxxi1h8i8/image/upload/v1756847815/logo.png" alt="Beauty Boost">
+        <span>BEAUTY BOOST</span>
+    </div>
+    <nav class="bb-sidebar-nav">
+        <a href="/Administrador/Admin_dashboard.html" class="bb-nav-link active"><i class="fas fa-chart-line"></i> Dashboard</a>
+        <a href="/Administrador/Admin_productos.html" class="bb-nav-link"><i class="fas fa-boxes-stacked"></i> Productos</a>
+        <a href="/Administrador/Admin_pedidos.html" class="bb-nav-link"><i class="fas fa-bag-shopping"></i> Pedidos</a>
+        <a href="/Administrador/Admin_usuarios.html" class="bb-nav-link"><i class="fas fa-users"></i> Usuarios</a>
+        <a href="/Administrador/Admin_resenas.html" class="bb-nav-link"><i class="fas fa-star"></i> Reseñas</a>
+        <a href="/home.html" class="bb-nav-link"><i class="fas fa-store"></i> Ver tienda</a>
+    </nav>
+</aside>
+
+<main class="bb-main">
+    <!-- TOPBAR ADMIN -->
+    <header class="bb-topbar">
+        <div class="bb-topbar-left">
+            <button type="button" id="sidebarToggleBtn" class="bb-menu-toggle" aria-label="Alternar menú">
+                <i class="fas fa-bars"></i>
+            </button>
+            <h1 id="adminTopbarTitle" class="bb-topbar-title">GERENCIA GENERAL: DASHBOARD UNIFICADO</h1>
+        </div>
+        <div class="bb-topbar-right">
+            <a href="/Administrador/Admin_usuario_perfil.html" id="adminUserNameLink" class="bb-topbar-user">
+                <i class="fas fa-user-shield"></i>
+                <span id="adminUserNameText">Administrador</span>
+            </a>
+            <a href="/login.html" id="adminLogoutLink" class="bb-topbar-logout" title="Cerrar sesión">
+                <i class="fas fa-right-from-bracket"></i> Salir
+            </a>
+        </div>
+    </header>
+
+    <section class="bb-content dashboard-content">
+        <section class="bb-kpis" aria-label="Indicadores principales">
+            <article class="content-card dashboard-kpi">
+                <div class="kpi-icon"><i class="fas fa-sack-dollar"></i></div>
+                <div class="kpi-copy">
+                    <span>VENTAS TOTALES</span>
+                    <strong id="kpiVentasTotales">$0</strong>
+                    <small>Acumuladas</small>
+                </div>
+            </article>
+            <article class="content-card dashboard-kpi">
+                <div class="kpi-icon"><i class="fas fa-cart-shopping"></i></div>
+                <div class="kpi-copy">
+                    <span>PEDIDOS PENDIENTES</span>
+                    <strong id="kpiPedidosPendientes">0</strong>
+                    <small>Por gestionar</small>
+                </div>
+            </article>
+            <article class="content-card dashboard-kpi">
+                <div class="kpi-icon"><i class="fas fa-boxes-stacked"></i></div>
+                <div class="kpi-copy">
+                    <span>PRODUCTOS EN INVENTARIO</span>
+                    <strong id="kpiProductosRegistrados">0</strong>
+                    <small>Total de productos registrados</small>
+                </div>
+            </article>
+            <article class="content-card dashboard-kpi">
+                <div class="kpi-icon"><i class="fas fa-users"></i></div>
+                <div class="kpi-copy">
+                    <span>USUARIOS REGISTRADOS</span>
+                    <strong id="kpiClientesRegistrados">0</strong>
+                    <small>Cuentas registradas</small>
+                </div>
+            </article>
+        </section>
+
+        <section class="bb-dashboard-charts bb-analytics-stack">
+            <section class="bb-panel sales-panel dashboard-sales-panel analytics-sales-card">
+                <div class="analytics-card-head">
+                    <div class="analytics-title-block">
+                        <span class="eyebrow">ANALÍTICA</span>
+                        <h2>DESEMPEÑO MENSUAL DE VENTAS</h2>
+                        <p>Consulta cuánto ingresó cada mes y detecta con facilidad los picos de facturación.</p>
+                    </div>
+                    <div class="analytics-period-pill"><i class="fas fa-calendar-days"></i> Año actual</div>
+                </div>
+                <div id="salesChart" class="dashboard-chart analytics-sales-chart" aria-label="Gráfica de ventas mensuales"></div>
+            </section>
+
+            <section class="bb-panel sales-panel dashboard-sales-panel analytics-orders-card">
+                <div class="analytics-card-head">
+                    <div class="analytics-title-block">
+                        <span class="eyebrow">OPERACIÓN</span>
+                        <h2>PEDIDOS POR MES</h2>
+                        <p>Identifica los meses con mayor carga operativa y controla el comportamiento de los pedidos.</p>
+                    </div>
+                    <div class="analytics-period-pill"><i class="fas fa-bag-shopping"></i> Actividad mensual</div>
+                </div>
+                <div id="ordersChart" class="dashboard-chart analytics-orders-chart" aria-label="Pedidos creados por mes"></div>
+            </section>
+        </section>
+
+        <section class="bb-panel sales-panel dashboard-stock-panel">
+            <div class="sales-panel-head">
+                <div>
+                    <span class="eyebrow">INVENTARIO</span>
+                    <h2>ESTADO DEL INVENTARIO</h2>
+                    <p>Distribución actual de productos según sus existencias.</p>
+                </div>
+            </div>
+            <div id="inventoryChart" class="dashboard-inventory-chart" aria-label="Estado del inventario"></div>
+        </section>
+
+        <section class="bb-panel dashboard-inventory-panel">
+            <div class="sales-panel-head dashboard-section-head">
+                <div>
+                    <span class="eyebrow">CONTROL DE INVENTARIO</span>
+                    <h2>INVENTARIO ACTUAL</h2>
+                    <p>Resumen de productos y existencias disponibles.</p>
+                </div>
+                <a class="btn-admin btn-admin-compact" href="/Administrador/Admin_productos.html"><i class="fas fa-boxes-stacked"></i> Ver inventario</a>
+            </div>
+            <div class="data-table-wrap dashboard-inventory-wrap">
+                <table class="data-table dashboard-inventory-table">
+                    <thead>
+                    <tr><th>ID</th><th>Producto</th><th>Categoría</th><th>Stock</th><th>Estado</th></tr>
+                    </thead>
+                    <tbody id="inventarioDashboardBody">
+                    <tr><td colspan="5" class="empty-admin-state">No hay productos para mostrar.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </section>
+
+    <!-- FOOTER ADMIN -->
+    <footer class="bb-admin-footer">
+        <span>Beauty Boost · Panel Administrativo</span>
+    </footer>
+</main>
+
+<script>
+    window.BB_ADMIN = {
+        sales: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        orders: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        inventory: [0, 0, 0]
+    };
+</script>
+<script type="module" src="/js/pages/admin/adminDashboard.js"></script>
+<script src="/Vista/js/admin-layout.js"></script>
+<script src="/Vista/js/admin-dashboard-analytics.js?v=20261001-analytics"></script>
+</body>
+</html>
